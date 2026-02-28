@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Topology — Portfolio Wireframe</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-canvas: #e8edf2;
+      --bg-canvas-dark: #dce3eb;
+      --bg-terminal: #1a1b26;
+      --bg-terminal-alt: #24283b;
+      --bg-panel: #ffffff;
+      --bg-panel-hover: #f7fafc;
+      --text-primary: #2d3748;
+      --text-secondary: #718096;
+      --text-muted: #a0aec0;
+      --text-terminal: #9ece6a;
+      --text-terminal-dim: #565f89;
+      --text-terminal-cmd: #7aa2f7;
+      --text-terminal-str: #e0af68;
+      --text-terminal-err: #f7768e;
+      --accent-blue: #3182ce;
+      --accent-green: #48bb78;
+      --accent-purple: #9f7aea;
+      --accent-orange: #ed8936;
+      --accent-red: #e53e3e;
+      --accent-yellow: #f6e05e;
+      --cable-ethernet: #3182ce;
+      --cable-serial: #e53e3e;
+      --cable-fiber: #f6ad55;
+      --border: #cbd5e0;
+      --border-light: #e2e8f0;
+      --shadow: rgba(0,0,0,0.1);
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', sans-serif;
+      --grid-color: rgba(49, 130, 206, 0.08);
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* ===== WIREFRAME BADGE ===== */
+    .wireframe-badge {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-red);
+      color: white;
+      padding: 5px 18px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 1000;
+    }
+
+    /* ===== TOOLBAR (Navigation) ===== */
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: var(--bg-panel);
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      z-index: 100;
+      gap: 8px;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+
+    .toolbar-logo {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-logo svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+      margin: 0 8px;
+    }
+
+    .toolbar-tools {
+      display: flex;
+      gap: 4px;
+    }
+
+    .toolbar-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+    }
+
+    .toolbar-btn:hover {
+      background: var(--bg-panel-hover);
+      border-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .toolbar-btn.active {
+      background: var(--accent-blue);
+      color: white;
+      border-color: var(--accent-blue);
+    }
+
+    .toolbar-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      gap: 2px;
+      margin-left: auto;
+    }
+
+    .toolbar-nav-item {
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .toolbar-nav-item:hover {
+      color: var(--accent-blue);
+      background: rgba(49, 130, 206, 0.08);
+    }
+
+    .toolbar-nav-item.active-nav {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    /* ===== STATUS BAR (Footer) ===== */
+    .statusbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      z-index: 100;
+      gap: 20px;
+    }
+
+    .statusbar-item {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .statusbar-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .statusbar-progress {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .statusbar-progress-bar {
+      width: 120px;
+      height: 4px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .statusbar-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: white;
+      border-radius: 2px;
+      transition: width 0.1s;
+    }
+
+    /* ===== CANVAS GRID ===== */
+    .canvas-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== SECTION BASE ===== */
+    .section {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 48px;
+      padding-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .section-annotation {
+      position: absolute;
+      top: 64px;
+      right: 20px;
+      background: rgba(49, 130, 206, 0.1);
+      border: 1px dashed var(--accent-blue);
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-blue);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    .annotation {
+      position: absolute;
+      background: rgba(159, 122, 234, 0.1);
+      border: 1px dashed var(--accent-purple);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--accent-purple);
+      letter-spacing: 0.5px;
+      z-index: 20;
+      max-width: 200px;
+      line-height: 1.5;
+    }
+
+    .annotation::before {
+      content: '📌 ';
+    }
+
+    /* ===== SECTION 1: BOOT SEQUENCE (HERO) ===== */
+    .hero-section {
+      background: var(--bg-terminal);
+      min-height: 100vh;
+    }
+
+    .terminal-window {
+      width: 90%;
+      max-width: 800px;
+      background: var(--bg-terminal);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      border: 1px solid #2f3549;
+    }
+
+    .terminal-titlebar {
+      height: 36px;
+      background: var(--bg-terminal-alt);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+      border-bottom: 1px solid #2f3549;
+    }
+
+    .terminal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .terminal-dot.red { background: #f7768e; }
+    .terminal-dot.yellow { background: #e0af68; }
+    .terminal-dot.green { background: #9ece6a; }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-terminal-dim);
+      margin-left: 8px;
+    }
+
+    .terminal-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.7;
+      min-height: 400px;
+    }
+
+    .term-line {
+      margin-bottom: 2px;
+    }
+
+    .term-comment { color: var(--text-terminal-dim); }
+    .term-green { color: var(--text-terminal); }
+    .term-blue { color: var(--text-terminal-cmd); }
+    .term-yellow { color: var(--text-terminal-str); }
+    .term-red { color: var(--text-terminal-err); }
+    .term-white { color: #c0caf5; }
+    .term-dim { color: #565f89; opacity: 0.4; }
+
+    .term-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: var(--text-terminal);
+      animation: cursorBlink 1s infinite;
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .ascii-art {
+      color: var(--text-terminal-cmd);
+      font-size: 10px;
+      line-height: 1.2;
+      margin: 16px 0;
+    }
+
+    /* ===== SECTION 2: SHOW RUNNING-CONFIG (ABOUT) ===== */
+    .about-section {
+      background: var(--bg-canvas);
+      min-height: 100vh;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1100px;
+      width: 90%;
+    }
+
+    .config-terminal {
+      background: var(--bg-terminal);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+      border: 1px solid #2f3549;
+    }
+
+    .config-body {
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.8;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .config-line {
+      display: flex;
+    }
+
+    .config-line-num {
+      color: var(--text-terminal-dim);
+      width: 30px;
+      text-align: right;
+      margin-right: 16px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .device-info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .device-card {
+      background: var(--bg-panel);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 2px 10px var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+
+    .device-card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .device-icon-large {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+    }
+
+    .device-card-title {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .device-card-subtitle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .device-photo {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: var(--bg-canvas-dark);
+      border-radius: 8px;
+      border: 2px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .device-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .device-stat {
+      text-align: center;
+      padding: 16px;
+      background: var(--bg-canvas);
+      border-radius: 8px;
+    }
+
+    .device-stat-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .device-stat-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .interface-status {
+      margin-top: 16px;
+    }
+
+    .interface-row {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .interface-name {
+      width: 120px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .interface-status-badge {
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .status-up {
+      background: rgba(72, 187, 120, 0.15);
+      color: var(--accent-green);
+    }
+
+    .status-down {
+      background: rgba(229, 62, 62, 0.15);
+      color: var(--accent-red);
+    }
+
+    .interface-desc {
+      margin-left: auto;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    /* ===== SECTION 3: BUILD TOPOLOGY (PROJECTS) ===== */
+    .topology-section {
+      background: var(--bg-canvas);
+      min-height: 100vh;
+      align-items: flex-start;
+      padding-top: 80px;
+    }
+
+    .topology-container {
+      width: 95%;
+      max-width: 1200px;
+    }
+
+    .topology-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .topology-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-blue);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .topology-title {
+      font-family: var(--font-sans);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .topology-canvas {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      background: var(--bg-panel);
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 20px var(--shadow);
+      overflow: hidden;
+    }
+
+    .topology-canvas-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+
+    /* Devices */
+    .device {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      z-index: 5;
+    }
+
+    .device:hover {
+      transform: scale(1.1);
+    }
+
+    .device:hover .device-icon {
+      box-shadow: 0 4px 16px rgba(49, 130, 206, 0.4);
+    }
+
+    .device-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 2px solid;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .device-icon.router {
+      background: linear-gradient(135deg, #ebf4ff, #bee3f8);
+      border-color: var(--accent-blue);
+    }
+
+    .device-icon.switch {
+      background: linear-gradient(135deg, #f0fff4, #c6f6d5);
+      border-color: var(--accent-green);
+    }
+
+    .device-icon.server {
+      background: linear-gradient(135deg, #faf5ff, #e9d8fd);
+      border-color: var(--accent-purple);
+    }
+
+    .device-icon.pc {
+      background: linear-gradient(135deg, #fffaf0, #feebc8);
+      border-color: var(--accent-orange);
+    }
+
+    .device-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+      text-align: center;
+      max-width: 80px;
+      font-weight: 500;
+    }
+
+    .device-status-led {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .led-green { background: var(--accent-green); }
+    .led-orange { background: var(--accent-orange); }
+    .led-red { background: var(--accent-red); }
+
+    /* Cables (SVG) */
+    .topology-cables {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .cable {
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .cable-ethernet { stroke: var(--cable-ethernet); }
+    .cable-serial { stroke: var(--cable-serial); stroke-dasharray: 8 4; }
+    .cable-fiber { stroke: var(--cable-fiber); stroke-width: 3; }
+
+    .cable-dim {
+      opacity: 0.2;
+      stroke-dasharray: 4 4;
+    }
+
+    /* Packet dot */
+    .packet-dot {
+      fill: var(--accent-green);
+      filter: drop-shadow(0 0 4px rgba(72, 187, 120, 0.6));
+    }
+
+    /* Project detail panel */
+    .project-detail-panel {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: var(--bg-panel);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      box-shadow: 0 -4px 20px var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      z-index: 10;
+    }
+
+    .project-detail-number {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-blue);
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .project-detail-name {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .project-detail-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .project-detail-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .tag-blue { background: rgba(49, 130, 206, 0.12); color: var(--accent-blue); }
+    .tag-green { background: rgba(72, 187, 120, 0.12); color: var(--accent-green); }
+    .tag-purple { background: rgba(159, 122, 234, 0.12); color: var(--accent-purple); }
+    .tag-orange { background: rgba(237, 137, 54, 0.12); color: var(--accent-orange); }
+
+    .project-detail-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .project-link-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .project-link-btn.primary {
+      background: var(--accent-blue);
+      color: white;
+    }
+
+    .project-link-btn.secondary {
+      background: transparent;
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+    }
+
+    /* ===== SECTION 4: OSI STACK (SKILLS) ===== */
+    .skills-section {
+      background: var(--bg-canvas-dark);
+      min-height: 100vh;
+    }
+
+    .skills-container {
+      width: 90%;
+      max-width: 900px;
+    }
+
+    .skills-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .skills-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-blue);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .skills-title {
+      font-family: var(--font-sans);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .osi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .osi-layer {
+      display: grid;
+      grid-template-columns: 50px 200px 1fr;
+      align-items: center;
+      background: var(--bg-panel);
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+
+    .osi-layer:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 16px rgba(49, 130, 206, 0.15);
+      transform: translateX(4px);
+    }
+
+    .osi-layer.layer-active {
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 16px rgba(49, 130, 206, 0.15);
+    }
+
+    .osi-layer.layer-dim {
+      opacity: 0.4;
+    }
+
+    .osi-layer-num {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .layer-7 .osi-layer-num { background: #e53e3e; }
+    .layer-6 .osi-layer-num { background: #ed8936; }
+    .layer-5 .osi-layer-num { background: #ecc94b; }
+    .layer-4 .osi-layer-num { background: #48bb78; }
+    .layer-3 .osi-layer-num { background: #4299e1; }
+    .layer-2 .osi-layer-num { background: #667eea; }
+    .layer-1 .osi-layer-num { background: #9f7aea; }
+
+    .osi-layer-info {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .osi-layer-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .osi-layer-protocol {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .osi-layer-skills {
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .skill-chip.chip-active {
+      background: rgba(49, 130, 206, 0.1);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    /* Packet animation indicator */
+    .packet-travel {
+      position: absolute;
+      right: -60px;
+      top: 0;
+      bottom: 0;
+      width: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .packet-arrow {
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to top, var(--accent-blue), transparent);
+      position: relative;
+    }
+
+    .packet-arrow::after {
+      content: '📦';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+    }
+
+    /* ===== SECTION 5: PING (CONTACT) ===== */
+    .contact-section {
+      background: var(--bg-terminal);
+      min-height: 100vh;
+    }
+
+    .contact-container {
+      width: 90%;
+      max-width: 700px;
+    }
+
+    .contact-terminal {
+      background: var(--bg-terminal);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      border: 1px solid #2f3549;
+    }
+
+    .contact-body {
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .ping-result {
+      margin: 16px 0;
+    }
+
+    .ping-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-terminal);
+      margin: 0 2px;
+      box-shadow: 0 0 6px rgba(158, 206, 106, 0.5);
+    }
+
+    .ping-dot.dim {
+      background: var(--text-terminal-dim);
+      box-shadow: none;
+      opacity: 0.3;
+    }
+
+    .contact-links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .contact-link-card {
+      background: var(--bg-terminal-alt);
+      border: 1px solid #2f3549;
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .contact-link-card:hover {
+      border-color: var(--text-terminal-cmd);
+      background: rgba(122, 162, 247, 0.08);
+    }
+
+    .contact-link-card.link-active {
+      border-color: var(--text-terminal-cmd);
+    }
+
+    .contact-link-card.link-dim {
+      opacity: 0.3;
+    }
+
+    .contact-link-icon {
+      font-size: 20px;
+    }
+
+    .contact-link-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-link-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #c0caf5;
+      font-weight: 500;
+    }
+
+    .contact-link-value {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-terminal-dim);
+      margin-top: 2px;
+    }
+
+    .contact-form-area {
+      margin-top: 24px;
+      border-top: 1px solid #2f3549;
+      padding-top: 24px;
+    }
+
+    .contact-form-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-terminal-dim);
+      margin-bottom: 12px;
+    }
+
+    .packet-builder {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .packet-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .packet-field-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-terminal-cmd);
+      width: 80px;
+      flex-shrink: 0;
+    }
+
+    .packet-field-input {
+      flex: 1;
+      background: var(--bg-terminal);
+      border: 1px solid #2f3549;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #c0caf5;
+    }
+
+    .packet-field-input::placeholder {
+      color: var(--text-terminal-dim);
+    }
+
+    .packet-field-input.textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .send-packet-btn {
+      margin-top: 12px;
+      padding: 12px 24px;
+      background: var(--text-terminal);
+      color: var(--bg-terminal);
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+      align-self: flex-start;
+    }
+
+    .send-packet-btn:hover {
+      background: #b9f27c;
+      box-shadow: 0 0 20px rgba(158, 206, 106, 0.3);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .osi-layer {
+        grid-template-columns: 40px 1fr;
+      }
+
+      .osi-layer-skills {
+        grid-column: 1 / -1;
+      }
+
+      .contact-links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar-tools { display: none; }
+      .toolbar-nav { display: none; }
+      .annotation { display: none; }
+      .section-annotation { display: none; }
+
+      .project-detail-panel {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wireframe-badge">WIREFRAME — Network Topology Portfolio</div>
+  <div class="canvas-grid"></div>
+
+  <!-- ===== TOOLBAR (Navigation) ===== -->
+  <div class="toolbar">
+    <div class="toolbar-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+      </svg>
+      EMAA.NET
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="toolbar-tools">
+      <button class="toolbar-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+        Select
+      </button>
+      <button class="toolbar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg>
+        Cable
+      </button>
+      <button class="toolbar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Inspect
+      </button>
+      <button class="toolbar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Simulate
+      </button>
+    </div>
+
+    <div class="toolbar-nav">
+      <div class="toolbar-nav-item active-nav">Boot</div>
+      <div class="toolbar-nav-item">Config</div>
+      <div class="toolbar-nav-item">Topology</div>
+      <div class="toolbar-nav-item">Stack</div>
+      <div class="toolbar-nav-item">Ping</div>
+    </div>
+  </div>
+
+  <!-- ===== STATUS BAR ===== -->
+  <div class="statusbar">
+    <div class="statusbar-item">
+      <div class="statusbar-dot"></div>
+      Realtime Mode
+    </div>
+    <div class="statusbar-item">Packets: 42</div>
+    <div class="statusbar-item">Devices: 8</div>
+    <div class="statusbar-item">Uptime: 99.9%</div>
+    <div class="statusbar-progress">
+      <span class="statusbar-item">Scroll</span>
+      <div class="statusbar-progress-bar">
+        <div class="statusbar-progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 1: BOOT SEQUENCE (HERO) ===== -->
+  <section class="section hero-section" id="boot">
+    <div class="section-annotation">SCROLLYTELLING: Pin + Animation — 400vh</div>
+
+    <div class="annotation" style="top: 80px; left: 20px;">
+      Lines appear one-by-one driven by scroll progress via Animation tween
+    </div>
+
+    <div class="annotation" style="top: 80px; right: 20px;">
+      ASCII art fades in at 50% scroll. Terminal prompt types at 80%.
+    </div>
+
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span class="terminal-title">emaa@router — bash — 80×24</span>
+      </div>
+      <div class="terminal-body">
+        <div class="term-line term-comment">// System Bootstrap, Version 15.1(4)M</div>
+        <div class="term-line term-white">Cisco IOS Software, C2900 Software</div>
+        <div class="term-line term-white">Copyright (c) 1986-2026 by Cisco Systems, Inc.</div>
+        <div class="term-line term-white">&nbsp;</div>
+        <div class="term-line term-green">Initializing memory... ✓</div>
+        <div class="term-line term-green">Loading system image... ✓</div>
+        <div class="term-line term-green">Verifying interfaces... ✓</div>
+        <div class="term-line term-white">&nbsp;</div>
+
+        <pre class="ascii-art">
+ ███████╗███╗   ███╗ █████╗  █████╗ 
+ ██╔════╝████╗ ████║██╔══██╗██╔══██╗
+ █████╗  ██╔████╔██║███████║███████║
+ ██╔══╝  ██║╚██╔╝██║██╔══██║██╔══██║
+ ███████╗██║ ╚═╝ ██║██║  ██║██║  ██║
+ ╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝</pre>
+
+        <div class="term-line term-white">&nbsp;</div>
+        <div class="term-line"><span class="term-yellow">Router&gt;</span> <span class="term-blue">enable</span></div>
+        <div class="term-line"><span class="term-yellow">Router#</span> <span class="term-blue">show identity</span></div>
+        <div class="term-line term-white">&nbsp;</div>
+        <div class="term-line term-white">Hostname: <span class="term-green">EMAA</span></div>
+        <div class="term-line term-white">Role: <span class="term-green">Full Stack Developer</span></div>
+        <div class="term-line term-white">Status: <span class="term-green">● ONLINE</span></div>
+        <div class="term-line term-dim">&nbsp;</div>
+        <div class="term-line"><span class="term-yellow">Router#</span> <span class="term-cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: SHOW RUNNING-CONFIG (ABOUT) ===== -->
+  <section class="section about-section" id="config">
+    <div class="section-annotation">SCROLLYTELLING: Pin + Animation + Waypoint — 300vh</div>
+
+    <div class="annotation" style="top: 80px; left: 20px;">
+      Config lines reveal one-by-one. Each block triggers Waypoint to update right panel.
+    </div>
+
+    <div class="about-layout">
+      <!-- Terminal side -->
+      <div class="config-terminal">
+        <div class="terminal-titlebar">
+          <div class="terminal-dot red"></div>
+          <div class="terminal-dot yellow"></div>
+          <div class="terminal-dot green"></div>
+          <span class="terminal-title">show running-config</span>
+        </div>
+        <div class="config-body">
+          <div class="config-line"><span class="config-line-num">1</span><span class="term-yellow">Router#</span><span class="term-blue"> show running-config</span></div>
+          <div class="config-line"><span class="config-line-num">2</span><span class="term-comment">!</span></div>
+          <div class="config-line"><span class="config-line-num">3</span><span class="term-blue">hostname</span> <span class="term-green">EMAA</span></div>
+          <div class="config-line"><span class="config-line-num">4</span><span class="term-comment">!</span></div>
+          <div class="config-line"><span class="config-line-num">5</span><span class="term-blue">interface</span> <span class="term-white">Bio/0</span></div>
+          <div class="config-line"><span class="config-line-num">6</span><span class="term-white"> description </span><span class="term-yellow">"Passionate full-stack developer"</span></div>
+          <div class="config-line"><span class="config-line-num">7</span><span class="term-white"> ip experience </span><span class="term-green">3-years</span></div>
+          <div class="config-line"><span class="config-line-num">8</span><span class="term-white"> bandwidth </span><span class="term-green">unlimited</span></div>
+          <div class="config-line"><span class="config-line-num">9</span><span class="term-white"> no shutdown</span></div>
+          <div class="config-line"><span class="config-line-num">10</span><span class="term-comment">!</span></div>
+          <div class="config-line"><span class="config-line-num">11</span><span class="term-blue">interface</span> <span class="term-white">Skills/0</span></div>
+          <div class="config-line"><span class="config-line-num">12</span><span class="term-white"> encapsulation </span><span class="term-green">react typescript nextjs</span></div>
+          <div class="config-line"><span class="config-line-num">13</span><span class="term-white"> ip backend </span><span class="term-green">nodejs express prisma</span></div>
+          <div class="config-line"><span class="config-line-num">14</span><span class="term-white"> no shutdown</span></div>
+          <div class="config-line"><span class="config-line-num">15</span><span class="term-comment">!</span></div>
+          <div class="config-line"><span class="config-line-num">16</span><span class="term-blue">interface</span> <span class="term-white">Stats/0</span></div>
+          <div class="config-line"><span class="config-line-num">17</span><span class="term-white"> ip projects </span><span class="term-green">15</span></div>
+          <div class="config-line"><span class="config-line-num">18</span><span class="term-white"> ip clients </span><span class="term-green">5</span></div>
+          <div class="config-line"><span class="config-line-num">19</span><span class="term-white"> ip uptime </span><span class="term-green">99.9%</span></div>
+          <div class="config-line"><span class="config-line-num">20</span><span class="term-white"> no shutdown</span></div>
+          <div class="config-line"><span class="config-line-num">21</span><span class="term-comment">!</span></div>
+          <div class="config-line"><span class="config-line-num">22</span><span class="term-blue">end</span></div>
+        </div>
+      </div>
+
+      <!-- Visual info side -->
+      <div class="device-info-panel">
+        <div class="device-card">
+          <div class="device-card-header">
+            <div class="device-icon-large">🖧</div>
+            <div>
+              <div class="device-card-title">EMAA</div>
+              <div class="device-card-subtitle">FULL STACK DEVELOPER • ROUTER-2900</div>
+            </div>
+          </div>
+
+          <div class="device-photo">[ PROFILE PHOTO — dissolves in with glitch at 20% scroll ]</div>
+
+          <div class="device-stats">
+            <div class="device-stat">
+              <div class="device-stat-value">3+</div>
+              <div class="device-stat-label">Years Exp</div>
+            </div>
+            <div class="device-stat">
+              <div class="device-stat-value">15+</div>
+              <div class="device-stat-label">Projects</div>
+            </div>
+            <div class="device-stat">
+              <div class="device-stat-value">5+</div>
+              <div class="device-stat-label">Clients</div>
+            </div>
+          </div>
+
+          <div class="interface-status">
+            <div class="interface-row">
+              <span class="interface-name">Bio/0</span>
+              <span class="interface-status-badge status-up">UP</span>
+              <span class="interface-desc">Passionate developer</span>
+            </div>
+            <div class="interface-row">
+              <span class="interface-name">Skills/0</span>
+              <span class="interface-status-badge status-up">UP</span>
+              <span class="interface-desc">React, TS, Node</span>
+            </div>
+            <div class="interface-row">
+              <span class="interface-name">Stats/0</span>
+              <span class="interface-status-badge status-up">UP</span>
+              <span class="interface-desc">15 projects, 99.9%</span>
+            </div>
+            <div class="interface-row">
+              <span class="interface-name">Social/0</span>
+              <span class="interface-status-badge status-down">DOWN</span>
+              <span class="interface-desc">Scroll to section 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: BUILD TOPOLOGY (PROJECTS) ===== -->
+  <section class="section topology-section" id="topology">
+    <div class="section-annotation">SCROLLYTELLING: Pin + Animation + Waypoint — 500vh</div>
+
+    <div class="annotation" style="top: 80px; right: 20px;">
+      Devices drop in one-by-one. Cables draw via SVG strokeDashoffset Animation. Packet dots travel along paths.
+    </div>
+
+    <div class="topology-container">
+      <div class="topology-header">
+        <div class="topology-label">// Build Topology</div>
+        <div class="topology-title">Featured Projects</div>
+      </div>
+
+      <div class="topology-canvas">
+        <div class="topology-canvas-grid"></div>
+
+        <!-- SVG Cables -->
+        <svg class="topology-cables" viewBox="0 0 1200 500">
+          <!-- Project 1 connections -->
+          <line x1="200" y1="120" x2="400" y2="120" class="cable cable-ethernet" />
+          <line x1="400" y1="120" x2="400" y2="250" class="cable cable-ethernet" />
+          <line x1="200" y1="120" x2="200" y2="250" class="cable cable-serial" />
+
+          <!-- Project 2 connections -->
+          <line x1="600" y1="100" x2="800" y2="100" class="cable cable-ethernet" />
+          <line x1="800" y1="100" x2="800" y2="230" class="cable cable-fiber" />
+          <line x1="600" y1="100" x2="600" y2="230" class="cable cable-ethernet" />
+
+          <!-- Cross connection -->
+          <line x1="400" y1="120" x2="600" y2="100" class="cable cable-ethernet cable-dim" />
+
+          <!-- Project 3 connections -->
+          <line x1="1000" y1="140" x2="1000" y2="260" class="cable cable-serial cable-dim" />
+
+          <!-- Packet dots -->
+          <circle cx="300" cy="120" r="4" class="packet-dot">
+            <animate attributeName="cx" from="200" to="400" dur="2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="700" cy="100" r="4" class="packet-dot">
+            <animate attributeName="cx" from="600" to="800" dur="2.5s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+
+        <!-- Devices - Project 1: E-Commerce -->
+        <div class="device" style="left: 160px; top: 70px;">
+          <div class="device-icon pc" style="position: relative;">
+            🖥️
+            <div class="device-status-led led-green"></div>
+          </div>
+          <div class="device-label">Web App<br>(Next.js)</div>
+        </div>
+
+        <div class="device" style="left: 360px; top: 70px;">
+          <div class="device-icon server" style="position: relative;">
+            🗄️
+            <div class="device-status-led led-green"></div>
+          </div>
+          <div class="device-label">API Server<br>(Express)</div>
+        </div>
+
+        <div class="device" style="left: 160px; top: 210px;">
+          <div class="device-icon switch" style="position: relative;">
+            📱
+            <div class="device-status-led led-green"></div>
+          </div>
+          <div class="device-label">Mobile App<br>(React Native)</div>
+        </div>
+
+        <div class="device" style="left: 360px; top: 210px;">
+          <div class="device-icon server" style="position: relative;">
+            🗃️
+            <div class="device-status-led led-green"></div>
+          </div>
+          <div class="device-label">Database<br>(PostgreSQL)</div>
+        </div>
+
+        <!-- Devices - Project 2: AI Chat -->
+        <div class="device" style="left: 560px; top: 50px;">
+          <div class="device-icon pc" style="position: relative;">
+            💬
+            <div class="device-status-led led-green"></div>
+          </div>
+          <div class="device-label">Chat Client<br>(React)</div>
+        </div>
+
+        <div class="device" style="left: 760px; top: 50px;">
+          <div class="device-icon router" style="position: relative;">
+            🤖
+            <div class="device-status-led led-green"></div>
+          </div>
+          <div class="device-label">AI Engine<br>(OpenAI)</div>
+        </div>
+
+        <div class="device" style="left: 560px; top: 190px;">
+          <div class="device-icon server" style="position: relative;">
+            🔌
+            <div class="device-status-led led-orange"></div>
+          </div>
+          <div class="device-label">WebSocket<br>(Node.js)</div>
+        </div>
+
+        <div class="device" style="left: 760px; top: 190px;">
+          <div class="device-icon server" style="position: relative;">
+            🗃️
+            <div class="device-status-led led-green"></div>
+          </div>
+          <div class="device-label">Cache<br>(Redis)</div>
+        </div>
+
+        <!-- Devices - Project 3: Dashboard (dimmed) -->
+        <div class="device" style="left: 960px; top: 90px; opacity: 0.4;">
+          <div class="device-icon pc" style="position: relative;">
+            📊
+            <div class="device-status-led led-orange"></div>
+          </div>
+          <div class="device-label">Dashboard<br>(Vue.js)</div>
+        </div>
+
+        <div class="device" style="left: 960px; top: 220px; opacity: 0.4;">
+          <div class="device-icon server" style="position: relative;">
+            🔥
+            <div class="device-status-led led-orange"></div>
+          </div>
+          <div class="device-label">Backend<br>(Firebase)</div>
+        </div>
+
+        <!-- Project Detail Panel -->
+        <div class="project-detail-panel">
+          <div style="min-width: 140px;">
+            <div class="project-detail-number">LOG_001</div>
+            <div class="project-detail-name">E-Commerce Platform</div>
+          </div>
+          <div class="project-detail-desc">
+            Modern e-commerce with real-time inventory, payments, and admin dashboard.
+          </div>
+          <div class="project-detail-tags">
+            <span class="project-tag tag-blue">NEXT.JS</span>
+            <span class="project-tag tag-blue">TYPESCRIPT</span>
+            <span class="project-tag tag-purple">PRISMA</span>
+            <span class="project-tag tag-orange">STRIPE</span>
+          </div>
+          <div class="project-detail-links">
+            <a href="#" class="project-link-btn primary">→ Demo</a>
+            <a href="#" class="project-link-btn secondary">→ Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation" style="position: relative; margin-top: 16px; max-width: 400px;">
+        Waypoint triggers switch active project. Dimmed devices become active. Detail panel updates. Cables redraw.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: OSI STACK (SKILLS) ===== -->
+  <section class="section skills-section" id="stack">
+    <div class="section-annotation">SCROLLYTELLING: Animation + Parallax — 300vh</div>
+
+    <div class="annotation" style="top: 80px; left: 20px;">
+      Layers reveal bottom→top via Animation. Packet emoji travels upward. Skills chips fade in with stagger.
+    </div>
+
+    <div class="skills-container">
+      <div class="skills-header">
+        <div class="skills-label">// Protocol Stack</div>
+        <div class="skills-title">Skills & Technologies</div>
+      </div>
+
+      <div class="osi-stack">
+        <!-- Layer 7 -->
+        <div class="osi-layer layer-7 layer-active">
+          <div class="osi-layer-num">7</div>
+          <div class="osi-layer-info">
+            <div class="osi-layer-name">Application</div>
+            <div class="osi-layer-protocol">HTTP, HTTPS, WebSocket</div>
+          </div>
+          <div class="osi-layer-skills">
+            <span class="skill-chip chip-active">React</span>
+            <span class="skill-chip chip-active">Next.js</span>
+            <span class="skill-chip chip-active">Vue.js</span>
+            <span class="skill-chip">Angular</span>
+          </div>
+        </div>
+
+        <!-- Layer 6 -->
+        <div class="osi-layer layer-6 layer-active">
+          <div class="osi-layer-num">6</div>
+          <div class="osi-layer-info">
+            <div class="osi-layer-name">Presentation</div>
+            <div class="osi-layer-protocol">SSL/TLS, MIME</div>
+          </div>
+          <div class="osi-layer-skills">
+            <span class="skill-chip chip-active">TypeScript</span>
+            <span class="skill-chip chip-active">Tailwind CSS</span>
+            <span class="skill-chip">SASS</span>
+            <span class="skill-chip">Framer Motion</span>
+          </div>
+        </div>
+
+        <!-- Layer 5 -->
+        <div class="osi-layer layer-5 layer-active">
+          <div class="osi-layer-num">5</div>
+          <div class="osi-layer-info">
+            <div class="osi-layer-name">Session</div>
+            <div class="osi-layer-protocol">Auth, Cookies</div>
+          </div>
+          <div class="osi-layer-skills">
+            <span class="skill-chip chip-active">JWT</span>
+            <span class="skill-chip">OAuth 2.0</span>
+            <span class="skill-chip">NextAuth</span>
+            <span class="skill-chip">Clerk</span>
+          </div>
+        </div>
+
+        <!-- Layer 4 -->
+        <div class="osi-layer layer-4">
+          <div class="osi-layer-num">4</div>
+          <div class="osi-layer-info">
+            <div class="osi-layer-name">Transport</div>
+            <div class="osi-layer-protocol">TCP, UDP</div>
+          </div>
+          <div class="osi-layer-skills">
+            <span class="skill-chip">Node.js</span>
+            <span class="skill-chip">Express</span>
+            <span class="skill-chip">WebSocket</span>
+            <span class="skill-chip">tRPC</span>
+          </div>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="osi-layer layer-3 layer-dim">
+          <div class="osi-layer-num">3</div>
+          <div class="osi-layer-info">
+            <div class="osi-layer-name">Network</div>
+            <div class="osi-layer-protocol">IP, ICMP, Routing</div>
+          </div>
+          <div class="osi-layer-skills">
+            <span class="skill-chip">REST API</span>
+            <span class="skill-chip">GraphQL</span>
+            <span class="skill-chip">API Design</span>
+          </div>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="osi-layer layer-2 layer-dim">
+          <div class="osi-layer-num">2</div>
+          <div class="osi-layer-info">
+            <div class="osi-layer-name">Data Link</div>
+            <div class="osi-layer-protocol">Ethernet, ARP</div>
+          </div>
+          <div class="osi-layer-skills">
+            <span class="skill-chip">PostgreSQL</span>
+            <span class="skill-chip">MongoDB</span>
+            <span class="skill-chip">Prisma</span>
+            <span class="skill-chip">Redis</span>
+          </div>
+        </div>
+
+        <!-- Layer 1 -->
+        <div class="osi-layer layer-1 layer-dim">
+          <div class="osi-layer-num">1</div>
+          <div class="osi-layer-info">
+            <div class="osi-layer-name">Physical</div>
+            <div class="osi-layer-protocol">Cables, Signals</div>
+          </div>
+          <div class="osi-layer-skills">
+            <span class="skill-chip">Linux</span>
+            <span class="skill-chip">Docker</span>
+            <span class="skill-chip">AWS</span>
+            <span class="skill-chip">Git</span>
+            <span class="skill-chip">CI/CD</span>
+          </div>
+        </div>
+
+        <!-- Packet travel indicator -->
+        <div class="packet-travel">
+          <div class="packet-arrow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: PING (CONTACT) ===== -->
+  <section class="section contact-section" id="ping">
+    <div class="section-annotation">SCROLLYTELLING: Animation + Waypoint — 200vh</div>
+
+    <div class="annotation" style="top: 80px; right: 20px;">
+      Ping types out. Dots appear one-by-one (!!!!!). Links stagger-reveal. Waypoint triggers success animation.
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-terminal">
+        <div class="terminal-titlebar">
+          <div class="terminal-dot red"></div>
+          <div class="terminal-dot yellow"></div>
+          <div class="terminal-dot green"></div>
+          <span class="terminal-title">ping emaa.dev</span>
+        </div>
+        <div class="contact-body">
+          <div class="term-line"><span class="term-yellow">Router#</span> <span class="term-blue">ping emaa.dev</span></div>
+          <div class="term-line term-white">&nbsp;</div>
+          <div class="term-line term-white">Type escape sequence to abort.</div>
+          <div class="term-line term-white">Sending 5, 100-byte ICMP Echos to emaa.dev</div>
+          <div class="term-line term-white">&nbsp;</div>
+
+          <div class="ping-result">
+            <span class="term-white" style="font-size: 24px; letter-spacing: 4px;">
+              <span class="ping-dot"></span>
+              <span class="ping-dot"></span>
+              <span class="ping-dot"></span>
+              <span class="ping-dot dim"></span>
+              <span class="ping-dot dim"></span>
+            </span>
+          </div>
+
+          <div class="term-line term-green">Success rate is 100 percent (5/5)</div>
+          <div class="term-line term-white">round-trip min/avg/max = 1/2/4 ms</div>
+          <div class="term-line term-white">&nbsp;</div>
+          <div class="term-line term-comment">// Connection established. Choose a channel:</div>
+
+          <div class="contact-links-grid">
+            <a href="#" class="contact-link-card link-active">
+              <span class="contact-link-icon">📧</span>
+              <div class="contact-link-info">
+                <span class="contact-link-name">Email</span>
+                <span class="contact-link-value">hello@emaa.dev</span>
+              </div>
+            </a>
+            <a href="#" class="contact-link-card link-active">
+              <span class="contact-link-icon">🐙</span>
+              <div class="contact-link-info">
+                <span class="contact-link-name">GitHub</span>
+                <span class="contact-link-value">github.com/emaa</span>
+              </div>
+            </a>
+            <a href="#" class="contact-link-card link-dim">
+              <span class="contact-link-icon">💼</span>
+              <div class="contact-link-info">
+                <span class="contact-link-name">LinkedIn</span>
+                <span class="contact-link-value">linkedin.com/in/emaa</span>
+              </div>
+            </a>
+            <a href="#" class="contact-link-card link-dim">
+              <span class="contact-link-icon">🐦</span>
+              <div class="contact-link-info">
+                <span class="contact-link-name">Twitter</span>
+                <span class="contact-link-value">@emaa</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="contact-form-area">
+            <div class="contact-form-label">// Or build a custom packet:</div>
+            <div class="packet-builder">
+              <div class="packet-field">
+                <span class="packet-field-label">src:</span>
+                <input class="packet-field-input" placeholder="Your name" />
+              </div>
+              <div class="packet-field">
+                <span class="packet-field-label">dst:</span>
+                <input class="packet-field-input" placeholder="Your email" />
+              </div>
+              <div class="packet-field">
+                <span class="packet-field-label">payload:</span>
+                <textarea class="packet-field-input textarea" placeholder="Your message..."></textarea>
+              </div>
+              <button class="send-packet-btn">>>> SEND PACKET</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll progress script -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+    });
+  </script>
+
+</body>
+</html>

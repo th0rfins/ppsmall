@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal & Noise — Portfolio Wireframe</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-card: #1a1a1a;
+      --text-primary: #e0e0e0;
+      --text-secondary: #888888;
+      --text-muted: #555555;
+      --accent: #00ff88;
+      --accent-alt: #00d4ff;
+      --danger: #ff3366;
+      --border: #2a2a2a;
+      --font-mono: 'Space Mono', monospace;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* ===== WIREFRAME LABEL ===== */
+    .wireframe-label {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--danger);
+      color: white;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 1000;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links li {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .nav-links li:hover { color: var(--accent); }
+
+    .scroll-progress {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+      width: 0%;
+      z-index: 100;
+      transition: width 0.1s;
+    }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .section-annotation {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px dashed var(--accent);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, var(--text-muted), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== SECTION 1: HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: var(--bg-primary);
+      position: relative;
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.03) 2px,
+        rgba(255,255,255,0.03) 4px
+      );
+      pointer-events: none;
+    }
+
+    .hero-scanline {
+      position: absolute;
+      top: 30%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.4;
+      animation: scanMove 4s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0% { top: 10%; }
+      50% { top: 90%; }
+      100% { top: 10%; }
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+
+    .hero-signal {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0.7;
+    }
+
+    .hero-signal::before {
+      content: '>>> ';
+      color: var(--text-muted);
+    }
+
+    .hero-name {
+      font-family: var(--font-mono);
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .hero-name .char-revealed {
+      color: var(--text-primary);
+    }
+
+    .hero-name .char-glitch {
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    }
+
+    .hero-name .char-hidden {
+      color: var(--text-muted);
+      opacity: 0.2;
+    }
+
+    .hero-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.8em;
+      background: var(--accent);
+      margin-left: 4px;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .hero-coords {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+    }
+
+    /* ===== SECTION 2: ABOUT ===== */
+    .about {
+      min-height: 100vh;
+      background: var(--bg-secondary);
+    }
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      max-width: 1100px;
+      padding: 0 40px;
+      width: 100%;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image-placeholder {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .about-image-glitch {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0, 255, 136, 0.05) 3px,
+        rgba(0, 255, 136, 0.05) 6px
+      );
+    }
+
+    .about-image-label {
+      position: absolute;
+      bottom: -30px;
+      left: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .about-header {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .about-heading {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .about-bio {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    .about-bio .line {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .about-bio .line-revealed {
+      color: var(--text-secondary);
+    }
+
+    .about-bio .line-faded {
+      color: var(--text-muted);
+      opacity: 0.3;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ===== PARALLAX GRID BACKGROUND ===== */
+    .parallax-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ===== SECTION 3: PROJECTS ===== */
+    .projects {
+      min-height: 100vh;
+      background: var(--bg-primary);
+    }
+
+    .projects-container {
+      max-width: 1100px;
+      width: 100%;
+      padding: 80px 40px;
+    }
+
+    .projects-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .projects-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .projects-title {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 600;
+    }
+
+    /* Project indicator */
+    .project-indicator {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    .indicator-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--text-muted);
+      transition: all 0.3s;
+    }
+
+    .indicator-dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+
+    /* Project card */
+    .project-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+      padding: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .project-card:nth-child(even) {
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .project-card:nth-child(even) .project-screenshot {
+      order: 2;
+    }
+
+    .project-screenshot {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-screenshot-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .project-screenshot-float {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 60px;
+      height: 60px;
+      border: 1px dashed var(--accent-alt);
+      border-radius: 4px;
+      opacity: 0.3;
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-number {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .project-name {
+      font-family: var(--font-sans);
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .project-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+    }
+
+    .project-tag.tag-revealed {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .project-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-alt);
+      text-decoration: none;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-link::before {
+      content: '→';
+    }
+
+    /* ===== SECTION 4: SKILLS ===== */
+    .skills {
+      min-height: 100vh;
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .skills-container {
+      max-width: 1100px;
+      width: 100%;
+      padding: 80px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .skills-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .skills-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .skills-title {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 600;
+    }
+
+    /* Constellation */
+    .constellation {
+      position: relative;
+      width: 100%;
+      height: 500px;
+    }
+
+    .constellation svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .constellation-line {
+      stroke: var(--accent);
+      stroke-width: 1;
+      opacity: 0.2;
+      stroke-dasharray: 4 4;
+    }
+
+    .constellation-line.line-drawn {
+      opacity: 0.4;
+      stroke-dasharray: none;
+    }
+
+    .skill-node {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transform: translate(-50%, -50%);
+    }
+
+    .skill-node-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s;
+    }
+
+    .skill-node.node-active .skill-node-dot {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+    }
+
+    .skill-node-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .skill-node.node-active .skill-node-label {
+      color: var(--text-primary);
+    }
+
+    /* Category labels */
+    .skill-categories {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .skill-category {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-category-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .skill-category-dot.cat-frontend { background: var(--accent); }
+    .skill-category-dot.cat-backend { background: var(--accent-alt); }
+    .skill-category-dot.cat-tools { background: var(--danger); }
+
+    .skill-category-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Star field */
+    .starfield {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+
+    /* ===== SECTION 5: CONTACT ===== */
+    .contact {
+      min-height: 100vh;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-content {
+      text-align: center;
+      max-width: 700px;
+      z-index: 2;
+    }
+
+    .contact-signal {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .contact-heading {
+      font-family: var(--font-mono);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .contact-heading .typed {
+      color: var(--text-primary);
+    }
+
+    .contact-heading .untyped {
+      color: var(--text-muted);
+      opacity: 0.2;
+    }
+
+    .contact-desc {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-link.link-revealed {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-link.link-faded {
+      opacity: 0.3;
+    }
+
+    .contact-email {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent-alt);
+      letter-spacing: 1px;
+    }
+
+    .contact-email a {
+      color: var(--accent-alt);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-alt);
+      padding-bottom: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-primary);
+    }
+
+    .footer-left {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .footer-right {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .footer-right span {
+      color: var(--accent);
+    }
+
+    /* ===== ANNOTATIONS ===== */
+    .annotation-box {
+      position: absolute;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px dashed var(--accent-alt);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-alt);
+      letter-spacing: 1px;
+      z-index: 20;
+      max-width: 220px;
+      line-height: 1.5;
+    }
+
+    .annotation-box::before {
+      content: '📌 ';
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .about-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr !important;
+        gap: 24px;
+      }
+
+      .project-card:nth-child(even) .project-screenshot {
+        order: 0;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links { display: none; }
+
+      .annotation-box { display: none; }
+      .section-annotation { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wireframe-label">WIREFRAME — Signal & Noise Portfolio</div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <div class="nav-logo">EMAA_</div>
+    <ul class="nav-links">
+      <li>01 // SIGNAL</li>
+      <li>02 // IDENTITY</li>
+      <li>03 // TRANSMISSIONS</li>
+      <li>04 // FREQUENCY</li>
+      <li>05 // CHANNEL</li>
+    </ul>
+  </nav>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section class="section hero" id="hero">
+    <div class="section-annotation">PIN + ANIMATION — 400vh scroll distance</div>
+    <div class="hero-noise"></div>
+    <div class="hero-scanline"></div>
+
+    <div class="annotation-box" style="top: 100px; left: 40px;">
+      Noise overlay fades from 100% → 0% as user scrolls through pinned section
+    </div>
+
+    <div class="annotation-box" style="top: 100px; right: 40px;">
+      Scan-line sweeps vertically, synced to scroll progress via Animation
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-signal">signal acquired</div>
+      <h1 class="hero-name">
+        <span class="char-revealed">EMA</span><span class="char-glitch">A</span><span class="char-hidden">____</span>
+        <span class="hero-cursor"></span>
+      </h1>
+      <p class="hero-title">Full Stack Developer</p>
+      <p class="hero-coords">48.8566° N, 2.3522° E — SIGNAL STRENGTH: ████████░░ 80%</p>
+    </div>
+
+    <div class="annotation-box" style="bottom: 80px; left: 40px;">
+      Name types in char-by-char driven by scroll progress. Cursor blinks at current position.
+    </div>
+
+    <div class="scroll-hint">scroll to decode</div>
+  </section>
+
+  <!-- ===== SECTION 2: ABOUT ===== -->
+  <section class="section about" id="about">
+    <div class="section-annotation">PIN + ANIMATION + PARALLAX — 300vh scroll distance</div>
+    <div class="parallax-grid"></div>
+
+    <div class="annotation-box" style="top: 100px; left: 40px;">
+      Parallax grid moves at 0.3x scroll speed creating depth effect
+    </div>
+
+    <div class="about-container">
+      <div class="about-image-wrapper">
+        <div class="about-image">
+          <div class="about-image-glitch"></div>
+          <div class="about-image-placeholder">
+            [ PROFILE IMAGE ]<br><br>
+            <span style="font-size: 10px; color: var(--accent);">Dissolves in with glitch effect<br>at 20% scroll progress</span>
+          </div>
+        </div>
+        <div class="about-image-label">// IDENTITY_DECODED.jpg</div>
+      </div>
+
+      <div class="about-text">
+        <div class="about-header">// 02 — Identity Decoded</div>
+        <h2 class="about-heading">Building digital<br>experiences that<br>resonate.</h2>
+        <div class="about-bio">
+          <span class="line line-revealed">I'm a full-stack developer passionate about creating</span>
+          <span class="line line-revealed">immersive web experiences that push boundaries.</span>
+          <span class="line line-faded">With expertise in modern frameworks and a keen eye</span>
+          <span class="line line-faded">for design, I bridge the gap between form and function.</span>
+        </div>
+
+        <div class="annotation-box" style="position: relative; top: 0; right: 0; max-width: 100%;">
+          Bio lines reveal one-by-one as scroll progresses. Faded lines become visible via Animation opacity tween.
+        </div>
+
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Years Exp</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: PROJECTS ===== -->
+  <section class="section projects" id="projects" style="align-items: flex-start;">
+    <div class="section-annotation">PIN + ANIMATION + WAYPOINT — 500vh scroll distance</div>
+
+    <div class="annotation-box" style="top: 100px; left: 40px;">
+      Side indicator dots update via Waypoint callbacks as each project enters viewport
+    </div>
+
+    <div class="project-indicator">
+      <div class="indicator-dot active"></div>
+      <div class="indicator-dot"></div>
+      <div class="indicator-dot"></div>
+    </div>
+
+    <div class="projects-container">
+      <div class="projects-header">
+        <div class="projects-label">// 03 — Transmission Log</div>
+        <h2 class="projects-title">Featured Projects</h2>
+      </div>
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="project-screenshot">
+          <div class="project-screenshot-label">[ PROJECT SCREENSHOT ]</div>
+          <div class="project-screenshot-float"></div>
+        </div>
+        <div class="project-info">
+          <div class="project-number">LOG_001</div>
+          <h3 class="project-name">E-Commerce Platform</h3>
+          <p class="project-desc">A modern e-commerce solution with real-time inventory, payment processing, and an admin dashboard built for scale.</p>
+          <div class="project-tags">
+            <span class="project-tag tag-revealed">NEXT.JS</span>
+            <span class="project-tag tag-revealed">TYPESCRIPT</span>
+            <span class="project-tag">PRISMA</span>
+            <span class="project-tag">STRIPE</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">Live Demo</a>
+            <a href="#" class="project-link">Source Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation-box" style="position: relative; margin: -40px auto 40px; text-align: center; max-width: 400px;">
+        Cards scale from 0.8→1.0 on enter. Tags fade in sequentially. Screenshot has parallax float offset.
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-info">
+          <div class="project-number">LOG_002</div>
+          <h3 class="project-name">AI Chat Application</h3>
+          <p class="project-desc">Real-time chat application powered by AI with natural language processing, context awareness, and multi-model support.</p>
+          <div class="project-tags">
+            <span class="project-tag">REACT</span>
+            <span class="project-tag">NODE.JS</span>
+            <span class="project-tag">OPENAI</span>
+            <span class="project-tag">WEBSOCKET</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">Live Demo</a>
+            <a href="#" class="project-link">Source Code</a>
+          </div>
+        </div>
+        <div class="project-screenshot">
+          <div class="project-screenshot-label">[ PROJECT SCREENSHOT ]</div>
+          <div class="project-screenshot-float"></div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div class="project-screenshot">
+          <div class="project-screenshot-label">[ PROJECT SCREENSHOT ]</div>
+          <div class="project-screenshot-float"></div>
+        </div>
+        <div class="project-info">
+          <div class="project-number">LOG_003</div>
+          <h3 class="project-name">Portfolio Dashboard</h3>
+          <p class="project-desc">Analytics dashboard with real-time data visualization, custom charts, and responsive design for monitoring key metrics.</p>
+          <div class="project-tags">
+            <span class="project-tag">VUE.JS</span>
+            <span class="project-tag">D3.JS</span>
+            <span class="project-tag">FIREBASE</span>
+            <span class="project-tag">TAILWIND</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">Live Demo</a>
+            <a href="#" class="project-link">Source Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: SKILLS ===== -->
+  <section class="section skills" id="skills">
+    <div class="section-annotation">ANIMATION + PARALLAX — 300vh scroll distance</div>
+
+    <!-- Starfield background -->
+    <div class="starfield">
+      <div class="star" style="top: 10%; left: 15%;"></div>
+      <div class="star" style="top: 25%; left: 80%;"></div>
+      <div class="star" style="top: 45%; left: 5%;"></div>
+      <div class="star" style="top: 60%; left: 90%;"></div>
+      <div class="star" style="top: 75%; left: 30%;"></div>
+      <div class="star" style="top: 85%; left: 65%;"></div>
+      <div class="star" style="top: 15%; left: 50%;"></div>
+      <div class="star" style="top: 55%; left: 45%;"></div>
+      <div class="star" style="top: 35%; left: 70%;"></div>
+      <div class="star" style="top: 90%; left: 20%;"></div>
+    </div>
+
+    <div class="annotation-box" style="top: 100px; left: 40px;">
+      Star-field parallax at 0.2x speed. Nodes fade in one-by-one. SVG lines draw between related skills.
+    </div>
+
+    <div class="skills-container">
+      <div class="skills-header">
+        <div class="skills-label">// 04 — Frequency Map</div>
+        <h2 class="skills-title">Skills & Technologies</h2>
+      </div>
+
+      <div class="constellation">
+        <!-- SVG Connection Lines -->
+        <svg viewBox="0 0 1000 500" fill="none">
+          <!-- Frontend cluster -->
+          <line x1="200" y1="150" x2="350" y2="200" class="constellation-line line-drawn" />
+          <line x1="350" y1="200" x2="300" y2="320" class="constellation-line line-drawn" />
+          <line x1="200" y1="150" x2="300" y2="320" class="constellation-line" />
+
+          <!-- Backend cluster -->
+          <line x1="600" y1="120" x2="700" y2="250" class="constellation-line line-drawn" />
+          <line x1="700" y1="250" x2="650" y2="380" class="constellation-line" />
+
+          <!-- Cross connections -->
+          <line x1="350" y1="200" x2="600" y2="120" class="constellation-line" />
+          <line x1="300" y1="320" x2="500" y2="300" class="constellation-line" />
+          <line x1="500" y1="300" x2="700" y2="250" class="constellation-line" />
+
+          <!-- Tools -->
+          <line x1="500" y1="300" x2="850" y2="180" class="constellation-line" />
+        </svg>
+
+        <!-- Skill Nodes -->
+        <div class="skill-node node-active" style="left: 20%; top: 30%;">
+          <div class="skill-node-dot" style="border-color: var(--accent);">⚛️</div>
+          <div class="skill-node-label">React</div>
+        </div>
+
+        <div class="skill-node node-active" style="left: 35%; top: 40%;">
+          <div class="skill-node-dot" style="border-color: var(--accent);">📘</div>
+          <div class="skill-node-label">TypeScript</div>
+        </div>
+
+        <div class="skill-node node-active" style="left: 30%; top: 64%;">
+          <div class="skill-node-dot" style="border-color: var(--accent);">🎨</div>
+          <div class="skill-node-label">Tailwind</div>
+        </div>
+
+        <div class="skill-node" style="left: 50%; top: 60%;">
+          <div class="skill-node-dot">▲</div>
+          <div class="skill-node-label">Next.js</div>
+        </div>
+
+        <div class="skill-node" style="left: 60%; top: 24%;">
+          <div class="skill-node-dot" style="border-color: var(--accent-alt);">🟢</div>
+          <div class="skill-node-label">Node.js</div>
+        </div>
+
+        <div class="skill-node" style="left: 70%; top: 50%;">
+          <div class="skill-node-dot" style="border-color: var(--accent-alt);">🐘</div>
+          <div class="skill-node-label">PostgreSQL</div>
+        </div>
+
+        <div class="skill-node" style="left: 65%; top: 76%;">
+          <div class="skill-node-dot" style="border-color: var(--accent-alt);">🔷</div>
+          <div class="skill-node-label">Prisma</div>
+        </div>
+
+        <div class="skill-node" style="left: 85%; top: 36%;">
+          <div class="skill-node-dot" style="border-color: var(--danger);">🐙</div>
+          <div class="skill-node-label">Git</div>
+        </div>
+      </div>
+
+      <div class="skill-categories">
+        <div class="skill-category">
+          <div class="skill-category-dot cat-frontend"></div>
+          <div class="skill-category-label">Frontend</div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-category-dot cat-backend"></div>
+          <div class="skill-category-label">Backend</div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-category-dot cat-tools"></div>
+          <div class="skill-category-label">Tools</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: CONTACT ===== -->
+  <section class="section contact" id="contact">
+    <div class="section-annotation">ANIMATION + WAYPOINT — 200vh scroll distance</div>
+
+    <div class="annotation-box" style="top: 100px; right: 40px;">
+      Waypoint at 80% triggers final signal burst / particle effect
+    </div>
+
+    <div class="contact-content">
+      <div class="contact-signal">// 05 — Open Channel</div>
+      <h2 class="contact-heading">
+        <span class="typed">Transmission</span><br>
+        <span class="typed">Complete</span><span class="untyped">_____</span>
+        <span class="hero-cursor"></span>
+      </h2>
+      <p class="contact-desc">
+        The signal has been received. Let's build something extraordinary together.
+        I'm always open to new opportunities and collaborations.
+      </p>
+
+      <div class="contact-links">
+        <a href="#" class="contact-link link-revealed">
+          <span>📧</span> Email
+        </a>
+        <a href="#" class="contact-link link-revealed">
+          <span>🐙</span> GitHub
+        </a>
+        <a href="#" class="contact-link link-faded">
+          <span>💼</span> LinkedIn
+        </a>
+        <a href="#" class="contact-link link-faded">
+          <span>🐦</span> Twitter
+        </a>
+      </div>
+
+      <div class="annotation-box" style="position: relative; margin: 0 auto; max-width: 300px;">
+        Links stagger-reveal from left to right as scroll progresses
+      </div>
+
+      <div class="contact-email" style="margin-top: 32px;">
+        <a href="mailto:hello@emaa.dev">hello@emaa.dev</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-left">© 2026 EMAA — ALL RIGHTS RESERVED</div>
+    <div class="footer-right">BUILT WITH <span>NEXT.JS</span> + <span>SCROLLYTELLING</span></div>
+  </footer>
+
+  <!-- Scroll progress script -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById('scrollProgress').style.width = progress + '%';
+    });
+  </script>
+
+</body>
+</html>
